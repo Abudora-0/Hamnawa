@@ -116,7 +116,6 @@ main:focus { outline: none; }
 .drop-zone::before { position: absolute; inset: 0.4rem; border: 2px dashed var(--accent); border-radius: var(--radius-petal); content: ""; opacity: 0; pointer-events: none; }
 .drop-zone.is-dragging::before { animation: drop-zone-pulse 700ms ease-in-out infinite alternate; }
 @keyframes drop-zone-pulse { from { opacity: 0.3; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
-.drop-icon { display: block; width: 3rem; height: 3rem; margin: 0 auto var(--space-3); color: var(--accent); }
 .file-ticket { position: relative; }
 .file-ticket .btn-ghost { margin-left: auto; }
 .recent-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
@@ -127,6 +126,7 @@ main:focus { outline: none; }
 .upload-form { display: grid; gap: var(--space-4); }
 .drop-zone { padding: var(--space-6); border: 2px dashed var(--border); border-radius: var(--radius-petal); text-align: center; }
 .drop-zone.is-dragging { border-color: var(--accent); background: var(--highlight-bg); color: var(--highlight-text); }
+.drop-zone > .icon { display: block; width: 3rem; height: 3rem; margin: 0 auto var(--space-3); color: var(--accent); }
 .drop-zone label { display: block; font-size: var(--text-1); font-weight: bold; }
 .drop-zone p { margin: var(--space-2) 0 0; color: var(--muted); }
 .upload-actions { display: grid; grid-template-columns: auto minmax(8rem, 1fr) auto; align-items: center; gap: var(--space-3); }

@@ -1,3 +1,10 @@
+import {
+  BookmarkIcon,
+  CloseIcon,
+  ReaderIcon,
+  SearchIcon,
+} from "./icons";
+
 function OutlineSection({ section, currentSectionId, onSelect }) {
   return (
     <li>
@@ -55,7 +62,7 @@ function ReaderTools({
   return (
     <div className="reader-tools">
       <details open>
-        <summary>Outline</summary>
+        <summary><ReaderIcon /> Outline</summary>
         <nav aria-label="Document outline">
           <ul className="document-outline">
             {document.sections.map((section) => (
@@ -79,7 +86,7 @@ function ReaderTools({
         <form onSubmit={handleSearchSubmit}>
           <label htmlFor="search-input">Search</label>
           <input id="search-input" name="search" type="search" />
-          <button type="submit">Find</button>
+          <button type="submit"><SearchIcon /> Find</button>
           <button type="button" onClick={previousMatch}>
             Previous match
           </button>
@@ -92,6 +99,7 @@ function ReaderTools({
       <details open>
         <summary>Bookmarks</summary>
         <button type="button" onClick={onAddBookmark}>
+          <BookmarkIcon />
           Add bookmark
         </button>
         {bookmarks.length ? (
@@ -102,6 +110,7 @@ function ReaderTools({
                   type="button"
                   onClick={() => onGoToBookmark(bookmark)}
                 >
+                  <BookmarkIcon />
                   Go to {bookmark.label}
                 </button>
                 <button
@@ -109,6 +118,7 @@ function ReaderTools({
                   onClick={() => onRemoveBookmark(bookmark.id)}
                   aria-label={`Remove ${bookmark.label}`}
                 >
+                  <CloseIcon />
                   Remove {bookmark.label}
                 </button>
               </li>
@@ -123,3 +133,4 @@ function ReaderTools({
 }
 
 export default ReaderTools;
+

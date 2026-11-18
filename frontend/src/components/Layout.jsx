@@ -7,6 +7,7 @@ import Footer from "./Footer";
 import TopProgress from "./TopProgress";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { useSettings } from "../context/SettingsContext";
+import { InfoIcon } from "./icons";
 
 const pageNames = {
   "/": "Home",
@@ -115,7 +116,7 @@ function Layout({ children }) {
       </div>
       {toastAnnouncement ? (
         <div className="toast panel" aria-hidden="true">
-          <span className="toast-icon">i</span>
+          <span className="toast-icon"><InfoIcon /></span>
           <span>{toastAnnouncement}</span>
           <span className="toast-timer" />
         </div>

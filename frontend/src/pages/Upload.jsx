@@ -7,6 +7,12 @@ import { useAnnouncer } from "../context/AnnouncementContext";
 import { useDocument } from "../context/DocumentContext";
 import { sampleDocument } from "../services/mockData";
 import { uploadDocument } from "../services/api";
+import {
+  CheckIcon,
+  CloudUploadIcon,
+  CloseIcon,
+  FileIcon,
+} from "../components/icons";
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
@@ -212,9 +218,7 @@ function Upload() {
             onDragLeave={() => setIsDragging(false)}
             onDrop={handleDrop}
           >
-            <svg className="drop-icon" aria-hidden="true" viewBox="0 0 48 48">
-              <path d="M24 33V8m0 0L14 18m10-10 10 10M9 29v10h30V29" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <CloudUploadIcon />
             <label htmlFor="document-file">Choose a document</label>
             <p id="file-hint">PDF or PowerPoint, up to 20 MB</p>
             <input
@@ -230,10 +234,12 @@ function Upload() {
           </div>
           {file ? (
             <div className="file-ticket">
+              <FileIcon />
               <strong>{file.name}</strong>
               <span className="tag">{file.name.split(".").pop()}</span>
               <span>{formatFileSize(file.size)}</span>
               <button className="btn-ghost" type="button" onClick={removeFile}>
+                <CloseIcon />
                 Remove
               </button>
             </div>
@@ -274,9 +280,9 @@ function Upload() {
         <aside className="panel upload-tips">
           <h2>Tips</h2>
           <ul>
-            <li>Supported files: PDF and PPTX.</li>
-            <li>Keep files at 20 MB or smaller.</li>
-            <li>Scanned files may take longer to read.</li>
+            <li><CheckIcon /> Supported files: PDF and PPTX.</li>
+            <li><CheckIcon /> Keep files at 20 MB or smaller.</li>
+            <li><CheckIcon /> Scanned files may take longer to read.</li>
           </ul>
           <p className="privacy-note">Your file is deleted after 24 hours or when you erase your data.</p>
         </aside>

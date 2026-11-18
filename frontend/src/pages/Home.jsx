@@ -7,7 +7,18 @@ import useReveal from "../hooks/useReveal";
 import { sampleDocument } from "../services/mockData";
 import { getRecent } from "../utils/documentMemory";
 import { relativeTime } from "../utils/relativeTime";
-import { PlayIcon } from "../components/icons";
+import {
+  FileUploadIcon,
+  FileIcon,
+  HeadphonesIcon,
+  ClockIcon,
+  KeyboardIcon,
+  LanguageIcon,
+  PlayIcon,
+  PrivacyIcon,
+  SparklesIcon,
+  VoiceIcon,
+} from "../components/icons";
 
 function RevealSection({ children, className = "" }) {
   const reveal = useReveal();
@@ -54,9 +65,9 @@ function Home() {
             </button>
           </div>
           <ul className="hero-chips" aria-label="Hamnawa features">
-            <li>PDF and PPTX</li>
-            <li>English and Urdu</li>
-            <li>Deleted after 24 hours</li>
+            <li><FileIcon /> PDF and PPTX</li>
+            <li><LanguageIcon /> English and Urdu</li>
+            <li><ClockIcon /> Deleted after 24 hours</li>
           </ul>
         </div>
         <HeroArt />
@@ -68,14 +79,17 @@ function Home() {
         <span className="thread thread-under" aria-hidden="true" />
         <ol className="steps-list">
           <li>
+            <FileUploadIcon />
             <strong>Choose a file</strong>
             <span>Bring a PDF or slide deck from your device.</span>
           </li>
           <li>
+            <SparklesIcon />
             <strong>We prepare it</strong>
             <span>Hamnawa finds sections and makes them easy to follow.</span>
           </li>
           <li>
+            <HeadphonesIcon />
             <strong>You listen</strong>
             <span>Read at your pace with speech, keyboard, or voice.</span>
           </li>
@@ -89,6 +103,7 @@ function Home() {
         <div className="feature-bento">
           <article className="feature-tile feature-tile-large">
             <span className="tile-number">01</span>
+            <KeyboardIcon />
             <h3>Keyboard first</h3>
             <p>Keep your hands on the keys.</p>
             <div className="key-row" aria-label="Keyboard shortcuts">
@@ -97,18 +112,21 @@ function Home() {
           </article>
           <article className="feature-tile feature-tile-tall">
             <span className="tile-number">02</span>
+            <VoiceIcon />
             <h3>Voice commands</h3>
             <p className="say-chip">“next section”</p>
             <p className="say-chip">“repeat”</p>
           </article>
           <article className="feature-tile">
             <span className="tile-number">03</span>
+            <LanguageIcon />
             <h3>English and Urdu</h3>
             <p>Learn in the language that makes the idea clear.</p>
             <p className="bilingual-sample">Listen, learn <span lang="ur">سنیں، سیکھیں</span></p>
           </article>
           <article className="feature-tile feature-tile-wide">
             <span className="tile-number">04</span>
+            <PrivacyIcon />
             <h3>Private by default</h3>
             <p>Every uploaded document has a <strong className="time-badge">24 hour</strong> life on the server.</p>
           </article>

@@ -9,6 +9,13 @@ import { eraseAll, getRecent } from "../utils/documentMemory";
 import PageHeader from "../components/PageHeader";
 import { useLocation } from "react-router-dom";
 import useHashScroll from "../hooks/useHashScroll";
+import {
+  DatabaseIcon,
+  EraseIcon,
+  KeyboardIcon,
+  PaletteIcon,
+  SpeakIcon,
+} from "../components/icons";
 
 const themes = [
   { value: "light", label: "Light" },
@@ -102,9 +109,9 @@ function Settings() {
         </nav>
         <div className="settings-content">
       <fieldset className="settings-group panel">
-        <legend id="display">Display</legend>
+        <legend id="display"><PaletteIcon /> Display</legend>
         <fieldset className="nested-group">
-          <legend>Theme</legend>
+          <legend><PaletteIcon /> Theme</legend>
           <div className="theme-tiles">
           {themes.map((option) => (
             <label className="theme-tile" key={option.value}>
@@ -154,7 +161,7 @@ function Settings() {
         </fieldset>
       </fieldset>
       <fieldset className="settings-group panel" id="speech">
-        <legend>Speech</legend>
+        <legend><SpeakIcon /> Speech</legend>
         {speech.isSupported() ? (
           <>
             <fieldset className="nested-group">
@@ -237,7 +244,7 @@ function Settings() {
         )}
       </fieldset>
       <fieldset className="settings-group panel" id="keyboard">
-        <legend>Keyboard</legend>
+        <legend><KeyboardIcon /> Keyboard</legend>
         <label className="switch-row">
           <input
             type="checkbox"
@@ -251,13 +258,14 @@ function Settings() {
         </p>
       </fieldset>
       <fieldset className="settings-group panel" id="saved-data">
-        <legend>Saved data</legend>
+        <legend><DatabaseIcon /> Saved data</legend>
         {!confirmErase ? (
           <button
             type="button"
             ref={eraseButtonRef}
             onClick={() => setConfirmErase(true)}
           >
+            <EraseIcon />
             Erase all saved data
           </button>
         ) : (

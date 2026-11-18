@@ -5,6 +5,7 @@ import { getJSON, setJSON } from "../utils/storage";
 import { speech } from "../services/speech";
 import PageHeader from "../components/PageHeader";
 import EmptyState from "../components/EmptyState";
+import { CloseIcon, SpeakIcon, StopIcon } from "../components/icons";
 
 const QUICK_PHRASES_KEY = "hamnawa-quick-phrases";
 const SPEAK_HISTORY_KEY = "hamnawa-speak-history";
@@ -128,7 +129,7 @@ function SpeakAloud() {
           rows="5"
         />
         <div className="speak-actions">
-          <button className="btn" type="submit">Speak</button>
+          <button className="btn" type="submit"><SpeakIcon /> Speak</button>
           <button
             className="btn-ghost"
             type="button"
@@ -139,6 +140,7 @@ function SpeakAloud() {
               }
             }}
           >
+            <StopIcon />
             Stop
           </button>
           <button className="btn-ghost" type="button" onClick={() => setText("")}>
@@ -171,9 +173,7 @@ function SpeakAloud() {
               onClick={() => removePhrase(phrase)}
               aria-label={`Remove ${phrase}`}
             >
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
-              </svg>
+              <CloseIcon />
             </button>
           </div>
         ))}

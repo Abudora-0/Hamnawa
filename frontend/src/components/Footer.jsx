@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
+import { BackToTopIcon } from "./icons";
 
 function Footer() {
   function handleBackToTop() {
@@ -38,6 +39,7 @@ function Footer() {
       <div className="footer-bottom">
         <p>Hamnawa, a university software engineering project</p>
         <button className="btn-ghost" type="button" onClick={handleBackToTop}>
+          <BackToTopIcon />
           Back to top
         </button>
       </div>

@@ -3,6 +3,13 @@ import { useSettings } from "../context/SettingsContext";
 import PageHeader from "../components/PageHeader";
 import { useLocation } from "react-router-dom";
 import useHashScroll from "../hooks/useHashScroll";
+import {
+  InfoIcon,
+  KeyboardIcon,
+  SpeakIcon,
+  VoiceIcon,
+  WarningIcon,
+} from "../components/icons";
 
 const voiceCommands = [
   "play",
@@ -43,7 +50,7 @@ function Help() {
         </nav>
         <div className="help-content">
           <section id="getting-started">
-            <h2>Getting started</h2>
+            <h2><InfoIcon /> Getting started</h2>
             <span className="thread thread-under" aria-hidden="true" />
             <ol>
               <li>Upload a PDF or PowerPoint file.</li>
@@ -53,7 +60,7 @@ function Help() {
           </section>
 
           <section id="keyboard-shortcuts">
-            <h2>Keyboard shortcuts</h2>
+            <h2><KeyboardIcon /> Keyboard shortcuts</h2>
             <span className="thread thread-under" aria-hidden="true" />
             <div className="table-wrap" role="region" aria-label="Keyboard shortcuts table" tabIndex={0}> {/* eslint-disable-line jsx-a11y/no-noninteractive-tabindex */}
               <table>
@@ -74,7 +81,7 @@ function Help() {
           </section>
 
           <section id="voice-commands">
-            <h2>Voice commands</h2>
+            <h2><VoiceIcon /> Voice commands</h2>
             <span className="thread thread-under" aria-hidden="true" />
             <p>Say one of these commands while voice commands are on:</p>
             <p>Use headphones, so the microphone does not hear the reader.</p>
@@ -86,7 +93,7 @@ function Help() {
           </section>
 
           <section id="speak-aloud">
-            <h2>Speak Aloud</h2>
+            <h2><SpeakIcon /> Speak Aloud</h2>
             <span className="thread thread-under" aria-hidden="true" />
             <p>
               Speak Aloud lets you type a message and have it spoken one
@@ -96,7 +103,7 @@ function Help() {
           </section>
 
           <section id="troubleshooting">
-            <h2>Troubleshooting</h2>
+            <h2><WarningIcon /> Troubleshooting</h2>
             <span className="thread thread-under" aria-hidden="true" />
             <details>
               <summary>No sound</summary>
