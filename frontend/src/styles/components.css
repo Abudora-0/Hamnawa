@@ -75,11 +75,37 @@
   display: block;
   height: 0.6rem;
   background: var(--accent-2);
-  -webkit-mask-image: var(--thread-mask);
-  mask-image: var(--thread-mask);
+  -webkit-mask-image: var(--wave-mask);
+  mask-image: var(--wave-mask);
+  -webkit-mask-size: 24px 8px;
+  mask-size: 24px 8px;
+  -webkit-mask-repeat: round;
+  mask-repeat: round;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
-.thread-under { width: 8rem; margin: 0.2rem 0 1rem; }
+.thread-under {
+  position: relative;
+  width: 3rem;
+  height: 0.35rem;
+  margin: var(--space-3) 0 var(--space-5);
+  overflow: visible;
+  background: var(--accent);
+  -webkit-mask: none;
+  mask: none;
+  border-radius: 999px;
+}
+.thread-under::after {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 0.4rem);
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background: var(--accent-2);
+  content: "";
+}
 .thread-divider { width: 100%; margin: var(--space-7) 0; }
 
 .skip-link {
@@ -136,21 +162,11 @@
 .nav-list a:hover,
 .nav-list a.active { background: var(--highlight-bg); color: var(--highlight-text); }
 .nav-icon { flex: 0 0 auto; }
-.nav-list a::after {
-  position: absolute;
-  right: 0.75rem;
-  bottom: 0;
-  left: 0.75rem;
-  height: 0.5rem;
-  background: var(--accent-2);
-  content: "";
-  opacity: 0;
-  -webkit-mask: var(--thread-mask);
-  mask: var(--thread-mask);
-  transition: opacity var(--duration-normal) var(--ease);
+.nav-list a:not(.active):hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
-.nav-list a:hover::after,
-.nav-list a.active::after { opacity: 1; }
 .menu-button { display: none; }
 .theme-button,
 .upload-nav-button { white-space: nowrap; }

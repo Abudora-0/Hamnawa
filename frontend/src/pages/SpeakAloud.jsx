@@ -161,7 +161,7 @@ function SpeakAloud() {
       <span className="thread thread-under" aria-hidden="true" />
       <div className="quick-phrases" ref={quickPhrasesRef} tabIndex={-1}>
         {phrases.map((phrase) => (
-          <div className="quick-phrase panel" key={phrase}>
+          <div className="quick-phrase" key={phrase}>
             <button className="btn-ghost" type="button" onClick={() => speakText(phrase)}>
               {phrase}
             </button>
@@ -171,7 +171,9 @@ function SpeakAloud() {
               onClick={() => removePhrase(phrase)}
               aria-label={`Remove ${phrase}`}
             >
-              Remove
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2" />
+              </svg>
             </button>
           </div>
         ))}
