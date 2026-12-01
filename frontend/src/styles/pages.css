@@ -131,7 +131,7 @@ main:focus { outline: none; }
 .drop-zone p { margin: var(--space-2) 0 0; color: var(--muted); }
 .upload-actions { display: grid; grid-template-columns: auto minmax(8rem, 1fr) auto; align-items: center; gap: var(--space-3); }
 .upload-actions label { font-weight: bold; }
-.upload-actions select { margin: 0; }
+.upload-actions .select-trigger { margin: 0; }
 .file-ticket { justify-content: flex-start; }
 .file-ticket span:last-child { margin-left: auto; color: var(--muted); }
 .privacy-note { color: var(--muted); }

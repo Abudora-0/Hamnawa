@@ -13,6 +13,7 @@ import {
   CloseIcon,
   FileIcon,
 } from "../components/icons";
+import Select from "../components/Select";
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
@@ -246,15 +247,16 @@ function Upload() {
           ) : null}
           <div className="upload-actions">
             <label htmlFor="document-language">Document language</label>
-            <select
+            <Select
               id="document-language"
               value={language}
-              onChange={(event) => setLanguage(event.target.value)}
-            >
-              <option value="auto">Auto</option>
-              <option value="en">English</option>
-              <option value="ur">Urdu</option>
-            </select>
+              onValueChange={setLanguage}
+              options={[
+                { value: "auto", label: "Auto" },
+                { value: "en", label: "English", lang: "en" },
+                { value: "ur", label: "Urdu", lang: "ur", dir: "rtl" },
+              ]}
+            />
             <button className="btn" type="submit" aria-disabled={isUploading}>
               {isUploading ? (
                 <>

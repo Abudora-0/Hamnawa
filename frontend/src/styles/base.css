@@ -70,8 +70,7 @@ body {
 body,
 button,
 input,
-textarea,
-select { font-family: var(--font-body); }
+textarea { font-family: var(--font-body); }
 
 h1,
 h2,
@@ -84,14 +83,12 @@ a { color: var(--link); }
 
 button,
 input,
-textarea,
-select { font: inherit; }
+textarea { font: inherit; }
 
 button,
 a,
 input,
-textarea,
-select {
+textarea {
   outline: 3px solid transparent;
   outline-offset: 3px;
 }
@@ -99,15 +96,13 @@ select {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
-textarea:focus-visible,
-select:focus-visible { outline-color: var(--focus); }
+textarea:focus-visible { outline-color: var(--focus); }
 
 button:disabled,
 button[aria-disabled="true"] { cursor: not-allowed; opacity: 0.7; }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
-textarea,
-select {
+textarea {
   max-width: 100%;
   margin: 0.35rem 0 1rem;
   min-height: 2.75rem;
@@ -125,18 +120,15 @@ input::placeholder,
 textarea::placeholder { color: var(--muted); opacity: 1; }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):focus-visible,
-textarea:focus-visible,
-select:focus-visible {
+textarea:focus-visible {
   box-shadow: 4px 4px 0 var(--accent-2);
 }
 
 input:invalid,
-textarea:invalid,
-select:invalid { border-color: var(--accent); }
+textarea:invalid { border-color: var(--accent); }
 
 input:disabled,
-textarea:disabled,
-select:disabled {
+textarea:disabled {
   border-style: dashed;
   cursor: not-allowed;
   opacity: 0.65;
@@ -153,21 +145,6 @@ input[type="file"]::file-selector-button {
 
 input[type="file"]::file-selector-button:hover { background: var(--accent-2); }
 input[type="file"]::file-selector-button:active { transform: translate(2px, 2px); }
-
-select {
-  appearance: none;
-  padding-right: 2.5rem;
-  background-image:
-    linear-gradient(45deg, transparent 50%, currentColor 50%),
-    linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position:
-    calc(100% - 1.1rem) 50%,
-    calc(100% - 0.7rem) 50%;
-  background-repeat: no-repeat;
-  background-size: 0.4rem 0.4rem;
-}
-
-option { background: var(--surface); color: var(--text); }
 
 input[type="range"] { accent-color: var(--accent); min-height: 2.75rem; }
 
