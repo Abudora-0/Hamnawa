@@ -8,6 +8,8 @@ import TopProgress from "./TopProgress";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { useSettings } from "../context/SettingsContext";
 import { InfoIcon } from "./icons";
+import { AnimatePresence, m } from "framer-motion";
+import { useMotionPreference } from "./MotionProvider";
 
 const pageNames = {
   "/": "Home",
@@ -26,6 +28,9 @@ function Layout({ children }) {
   const hasRenderedRef = useRef(false);
   const { announcement } = useAnnouncer();
   const { screenReaderMode } = useSettings();
+  const shouldReduceMotion = useMotionPreference();
+  const shouldAnimateToast =
+    !shouldReduceMotion && !location.pathname.startsWith("/reader");
   const [toastAnnouncement, setToastAnnouncement] = useState("");
   const [isHeaderCompact, setIsHeaderCompact] = useState(false);
 
@@ -109,18 +114,34 @@ function Layout({ children }) {
         <Navbar />
       </header>
       <main id="main" ref={mainRef} tabIndex={-1}>
-        {children}
+        <m.div
+          key={location.pathname}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+        >
+          {children}
+        </m.div>
       </main>
       <div className="live-region" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
-      {toastAnnouncement ? (
-        <div className="toast panel" aria-hidden="true">
-          <span className="toast-icon"><InfoIcon /></span>
-          <span>{toastAnnouncement}</span>
-          <span className="toast-timer" />
-        </div>
-      ) : null}
+      <AnimatePresence>
+        {toastAnnouncement ? (
+          <m.div
+            className="toast panel"
+            aria-hidden="true"
+            initial={shouldAnimateToast ? { opacity: 0, y: 8 } : false}
+            animate={{ opacity: 1, y: 0 }}
+            exit={shouldAnimateToast ? { opacity: 0, y: 8 } : undefined}
+            transition={{ duration: shouldAnimateToast ? 0.2 : 0 }}
+          >
+            <span className="toast-icon"><InfoIcon /></span>
+            <span>{toastAnnouncement}</span>
+            <span className="toast-timer" />
+          </m.div>
+        ) : null}
+      </AnimatePresence>
       <Footer />
     </>
   );

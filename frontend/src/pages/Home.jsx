@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { m } from "framer-motion";
 import HeroArt from "../components/HeroArt";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { useDocument } from "../context/DocumentContext";
-import useReveal from "../hooks/useReveal";
 import { sampleDocument } from "../services/mockData";
 import { getRecent } from "../utils/documentMemory";
 import { relativeTime } from "../utils/relativeTime";
@@ -19,17 +19,26 @@ import {
   SparklesIcon,
   VoiceIcon,
 } from "../components/icons";
+import { useMotionPreference } from "../components/MotionProvider";
+import { fadeUp, staggerContainer, tapSpring } from "../utils/motion";
 
 function RevealSection({ children, className = "" }) {
-  const reveal = useReveal();
+  const shouldReduceMotion = useMotionPreference();
   return (
-    <section ref={reveal.ref} className={`${reveal.className} ${className}`}>
+    <m.section
+      className={className}
+      variants={fadeUp}
+      initial={shouldReduceMotion ? false : "hidden"}
+      whileInView={shouldReduceMotion ? undefined : "visible"}
+      viewport={{ once: true, margin: "-80px" }}
+    >
       {children}
-    </section>
+    </m.section>
   );
 }
 
 function Home() {
+  const shouldReduceMotion = useMotionPreference();
   const [recentDocuments, setRecentDocuments] = useState([]);
   const { setDocument } = useDocument();
   const { announce } = useAnnouncer();
@@ -48,28 +57,33 @@ function Home() {
   return (
     <section className="home-page">
       <section className="home-hero">
-        <div className="hero-copy-column">
-          <p className="eyebrow"><span aria-hidden="true">01 / </span>Study with your ears</p>
-          <h1>
+      <m.div
+        className="hero-copy-column"
+        variants={staggerContainer}
+        initial={shouldReduceMotion ? false : "hidden"}
+        animate={shouldReduceMotion ? undefined : "visible"}
+      >
+        <m.p className="eyebrow" variants={fadeUp}><span aria-hidden="true">01 / </span>Study with your ears</m.p>
+        <m.h1 variants={fadeUp}>
             Study material that <span className="wave-underline">speaks</span>{" "}
             your way.
-          </h1>
-          <p className="hero-copy">
+        </m.h1>
+        <m.p className="hero-copy" variants={fadeUp}>
             Turn your notes and slides into a calm reading experience you can
             follow with your eyes, keyboard, or voice.
-          </p>
-          <div className="hero-actions">
+        </m.p>
+        <m.div className="hero-actions" variants={fadeUp}>
             <Link className="button-link" to="/upload">Upload a document</Link>
             <button className="btn-ghost" type="button" onClick={loadSample}>
               Try the sample
             </button>
-          </div>
-          <ul className="hero-chips" aria-label="Hamnawa features">
+        </m.div>
+        <m.ul className="hero-chips" aria-label="Hamnawa features" variants={fadeUp}>
             <li><FileIcon /> PDF and PPTX</li>
             <li><LanguageIcon /> English and Urdu</li>
             <li><ClockIcon /> Deleted after 24 hours</li>
-          </ul>
-        </div>
+        </m.ul>
+      </m.div>
         <HeroArt />
       </section>
 
@@ -77,31 +91,31 @@ function Home() {
         <p className="eyebrow"><span aria-hidden="true">02 / </span>A simple rhythm</p>
         <h2>How it works</h2>
         <span className="thread thread-under" aria-hidden="true" />
-        <ol className="steps-list">
-          <li>
+        <m.ol className="steps-list" variants={staggerContainer} initial={shouldReduceMotion ? false : "hidden"} whileInView={shouldReduceMotion ? undefined : "visible"} viewport={{ once: true, margin: "-80px" }}>
+          <m.li variants={fadeUp}>
             <FileUploadIcon />
             <strong>Choose a file</strong>
             <span>Bring a PDF or slide deck from your device.</span>
-          </li>
-          <li>
+          </m.li>
+          <m.li variants={fadeUp}>
             <SparklesIcon />
             <strong>We prepare it</strong>
             <span>Hamnawa finds sections and makes them easy to follow.</span>
-          </li>
-          <li>
+          </m.li>
+          <m.li variants={fadeUp}>
             <HeadphonesIcon />
             <strong>You listen</strong>
             <span>Read at your pace with speech, keyboard, or voice.</span>
-          </li>
-        </ol>
+          </m.li>
+        </m.ol>
       </RevealSection>
 
       <RevealSection className="home-band">
         <p className="eyebrow"><span aria-hidden="true">03 / </span>Built around you</p>
         <h2>Made for listening</h2>
         <span className="thread thread-under" aria-hidden="true" />
-        <div className="feature-bento">
-          <article className="feature-tile feature-tile-large">
+        <m.div className="feature-bento" variants={staggerContainer} initial={shouldReduceMotion ? false : "hidden"} whileInView={shouldReduceMotion ? undefined : "visible"} viewport={{ once: true, margin: "-80px" }}>
+          <m.article className="feature-tile feature-tile-large" variants={fadeUp} whileHover={shouldReduceMotion ? undefined : { y: -4 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }} transition={tapSpring}>
             <span className="tile-number">01</span>
             <KeyboardIcon />
             <h3>Keyboard first</h3>
@@ -109,28 +123,28 @@ function Home() {
             <div className="key-row" aria-label="Keyboard shortcuts">
               <kbd>Space</kbd><kbd>N</kbd><kbd>P</kbd>
             </div>
-          </article>
-          <article className="feature-tile feature-tile-tall">
+          </m.article>
+          <m.article className="feature-tile feature-tile-tall" variants={fadeUp} whileHover={shouldReduceMotion ? undefined : { y: -4 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }} transition={tapSpring}>
             <span className="tile-number">02</span>
             <VoiceIcon />
             <h3>Voice commands</h3>
             <p className="say-chip">“next section”</p>
             <p className="say-chip">“repeat”</p>
-          </article>
-          <article className="feature-tile">
+          </m.article>
+          <m.article className="feature-tile" variants={fadeUp} whileHover={shouldReduceMotion ? undefined : { y: -4 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }} transition={tapSpring}>
             <span className="tile-number">03</span>
             <LanguageIcon />
             <h3>English and Urdu</h3>
             <p>Learn in the language that makes the idea clear.</p>
             <p className="bilingual-sample">Listen, learn <span lang="ur">سنیں، سیکھیں</span></p>
-          </article>
-          <article className="feature-tile feature-tile-wide">
+          </m.article>
+          <m.article className="feature-tile feature-tile-wide" variants={fadeUp} whileHover={shouldReduceMotion ? undefined : { y: -4 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }} transition={tapSpring}>
             <span className="tile-number">04</span>
             <PrivacyIcon />
             <h3>Private by default</h3>
             <p>Every uploaded document has a <strong className="time-badge">24 hour</strong> life on the server.</p>
-          </article>
-        </div>
+          </m.article>
+        </m.div>
       </RevealSection>
 
       <RevealSection className="home-band action-preview-band">
@@ -154,18 +168,18 @@ function Home() {
           <p className="eyebrow"><span aria-hidden="true">05 / </span>Pick up where you left off</p>
           <h2>Recent documents</h2>
           <span className="thread thread-under" aria-hidden="true" />
-          <ul className="recent-list">
-            {recentDocuments.map((document) => (
-              <li key={document.id}>
+          <m.ul className="recent-list" variants={staggerContainer} initial={shouldReduceMotion ? false : "hidden"} whileInView={shouldReduceMotion ? undefined : "visible"} viewport={{ once: true, margin: "-80px" }}>
+              {recentDocuments.map((document) => (
+                <m.li key={document.id} variants={fadeUp} whileHover={shouldReduceMotion ? undefined : { y: -4 }} whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }} transition={tapSpring}>
                 <span>
                   <strong>{document.title}</strong>
                   <span className="tag">{document.file_type}</span>
                   <small>{relativeTime(document.opened_at)}</small>
                 </span>
                 <Link className="link link-arrow" to={`/reader/${document.id}`}>Resume</Link>
-              </li>
+              </m.li>
             ))}
-          </ul>
+          </m.ul>
         </RevealSection>
       ) : null}
 
