@@ -7,6 +7,9 @@ export function AnnouncementProvider({ children }) {
   const timeoutRef = useRef(null);
 
   const announce = useCallback((message) => {
+    if (typeof message !== "string") {
+      return;
+    }
     setAnnouncement("");
     clearTimeout(timeoutRef.current);
     timeoutRef.current = setTimeout(() => setAnnouncement(message), 50);

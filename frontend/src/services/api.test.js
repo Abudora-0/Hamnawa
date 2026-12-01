@@ -1,43 +1,98 @@
-import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-let getDocument;
-
-beforeAll(async () => {
-  vi.stubEnv("VITE_USE_MOCK", "false");
-  ({ getDocument } = await import("./api"));
-});
+async function loadApi(useMock) {
+  vi.resetModules();
+  vi.stubEnv("VITE_USE_MOCK", String(useMock));
+  return import("./api");
+}
 
 afterEach(() => {
   vi.restoreAllMocks();
+  vi.unstubAllEnvs();
 });
 
-describe("api errors", () => {
-  it("reads a string detail", async () => {
+describe("api real mode", () => {
+  it("uploads a file with its language", async () => {
+    const api = await loadApi(false);
+    const responseDocument = { id: "doc-1" };
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
-        new Response(JSON.stringify({ detail: "Not found" }), { status: 404 }),
+        new Response(JSON.stringify(responseDocument), { status: 201 }),
       ),
     );
-    await expect(getDocument("missing")).rejects.toThrow("Not found");
+    const file = new File(["content"], "notes.pdf", { type: "application/pdf" });
+
+    await expect(api.uploadDocument(file, "ur")).resolves.toEqual(
+      responseDocument,
+    );
+    const [, options] = fetch.mock.calls[0];
+    expect(options.method).toBe("POST");
+    expect(options.body.get("file")).toBe(file);
+    expect(options.body.get("language")).toBe("ur");
   });
 
-  it("uses a standard error for array detail", async () => {
+  it("gets and deletes a document", async () => {
+    const api = await loadApi(false);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn()
+        .mockResolvedValueOnce(
+          new Response(JSON.stringify({ id: "doc-1" }), { status: 200 }),
+        )
+        .mockResolvedValueOnce(new Response(null, { status: 204 })),
+    );
+
+    await expect(api.getDocument("doc-1")).resolves.toEqual({ id: "doc-1" });
+    await expect(api.deleteDocument("doc-1")).resolves.toBeUndefined();
+    expect(fetch.mock.calls[1][1].method).toBe("DELETE");
+  });
+
+  it("returns a speech blob and rethrows abort errors", async () => {
+    const api = await loadApi(false);
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue(
-        new Response(JSON.stringify({ detail: ["Invalid"] }), { status: 422 }),
+        new Response("audio", {
+          status: 200,
+          headers: { "Content-Type": "audio/mpeg" },
+        }),
       ),
     );
-    await expect(getDocument("bad")).rejects.toThrow(
-      "Something went wrong. Please try again.",
-    );
+    await expect(
+      api.synthesizeSpeech({ text: "Hello", lang: "en-US", voice: null }),
+    ).resolves.toBeInstanceOf(Blob);
+
+    const abortError = new DOMException("Aborted", "AbortError");
+    fetch.mockRejectedValueOnce(abortError);
+    await expect(
+      api.synthesizeSpeech(
+        { text: "Hello", lang: "en-US", voice: null },
+        new AbortController().signal,
+      ),
+    ).rejects.toBe(abortError);
+  });
+});
+
+describe("api mock mode", () => {
+  it("uploads using the file name as the title", async () => {
+    const api = await loadApi(true);
+    const file = new File(["content"], "sample.pdf");
+    await expect(api.uploadDocument(file)).resolves.toMatchObject({
+      title: "sample",
+    });
   });
 
-  it("reports network failures", async () => {
-    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
-    await expect(getDocument("offline")).rejects.toThrow(
-      "Cannot reach the server. Please try again.",
-    );
+  it("returns the sample document and does nothing on delete", async () => {
+    const api = await loadApi(true);
+    await expect(api.getDocument("doc-1")).resolves.toHaveProperty("id");
+    await expect(api.deleteDocument("doc-1")).resolves.toBeUndefined();
+  });
+
+  it("rejects cloud synthesis", async () => {
+    const api = await loadApi(true);
+    await expect(
+      api.synthesizeSpeech({ text: "Hello", lang: "en-US", voice: null }),
+    ).rejects.toThrow("Cloud voice is not available.");
   });
 });

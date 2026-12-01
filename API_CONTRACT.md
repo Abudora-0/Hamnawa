@@ -65,7 +65,7 @@ Request JSON:
 
 - `lang` is `en-US` or `ur-PK`.
 - `voice` is optional. Suggested defaults: `en-US-JennyNeural` and `ur-PK-UzmaNeural`.
-- `text` is at most 500 characters, otherwise `400`.
+- `text` is at most 1000 characters, otherwise `400`.
 
 Success: `200` with `audio/mpeg`.
 

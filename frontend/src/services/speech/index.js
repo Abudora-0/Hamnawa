@@ -2,6 +2,14 @@ import { browserSpeech } from "./browserSpeech";
 import { cloudSpeech } from "./cloudSpeech";
 
 let cloudFailureNotified = false;
+let deviceFailureNotified = false;
+
+function notifyDeviceFailure(notify) {
+  if (!deviceFailureNotified) {
+    deviceFailureNotified = true;
+    notify?.("The device voice could not play. Check your voice settings.");
+  }
+}
 
 export const speech = {
   isSupported: browserSpeech.isSupported.bind(browserSpeech),
@@ -10,7 +18,9 @@ export const speech = {
 
   speak(text, options, onEnd, notify) {
     if (options.engine !== "cloud") {
-      browserSpeech.speak(text, options, onEnd, (error) => notify?.(error));
+      browserSpeech.speak(text, options, onEnd, () =>
+        notifyDeviceFailure(notify),
+      );
       return;
     }
 
@@ -19,8 +29,8 @@ export const speech = {
         return;
       }
       cloudSpeech.cancel();
-      browserSpeech.speak(text, options, onEnd, (browserError) =>
-        notify?.(browserError),
+      browserSpeech.speak(text, options, onEnd, () =>
+        notifyDeviceFailure(notify),
       );
       if (!cloudFailureNotified) {
         cloudFailureNotified = true;

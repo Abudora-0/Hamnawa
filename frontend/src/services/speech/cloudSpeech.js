@@ -17,13 +17,14 @@ function cacheBlob(key, blob) {
   }
 }
 
-async function getBlob(text, voiceName, signal) {
-  const key = `${getLanguage(text)}|${voiceName || ""}|${text}`;
+async function getBlob(text, signal) {
+  const lang = getLanguage(text);
+  const key = `${lang}|${text}`;
   if (cache.has(key)) {
     return cache.get(key);
   }
   const blob = await synthesizeSpeech(
-    { text, lang: getLanguage(text), voice: voiceName },
+    { text, lang },
     signal,
   );
   cacheBlob(key, blob);
@@ -31,15 +32,16 @@ async function getBlob(text, voiceName, signal) {
 }
 
 export const cloudSpeech = {
-  speak(text, { rate, voiceName }, onEnd) {
+  speak(text, { rate }, onEnd) {
     requestController = new AbortController();
     const controller = requestController;
-    return getBlob(text, voiceName, controller.signal).then((blob) => {
+    return getBlob(text, controller.signal).then((blob) => {
       if (controller.signal.aborted) {
         return;
       }
       currentUrl = URL.createObjectURL(blob);
       currentAudio = new Audio(currentUrl);
+      currentAudio.defaultPlaybackRate = rate;
       currentAudio.playbackRate = rate;
       return new Promise((resolve, reject) => {
         currentAudio.onended = () => {
@@ -66,6 +68,7 @@ export const cloudSpeech = {
     if (currentAudio) {
       currentAudio.pause();
       currentAudio.onended = null;
+      currentAudio.onerror = null;
       currentAudio = null;
     }
     if (currentUrl) {
@@ -74,8 +77,8 @@ export const cloudSpeech = {
     }
   },
 
-  prefetch(text, voiceName = "") {
+  prefetch(text) {
     const controller = new AbortController();
-    return getBlob(text, voiceName, controller.signal).catch(() => undefined);
+    return getBlob(text, controller.signal).catch(() => undefined);
   },
 };
