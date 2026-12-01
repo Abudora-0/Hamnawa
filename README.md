@@ -60,9 +60,27 @@ deployment.
 Hamnawa uses the Plum and Pomegranate palette. The interface uses Bricolage
 Grotesque for headings, Atkinson Hyperlegible for body text, and Noto Nastaliq
 Urdu for Urdu content. Shared palette, typography, spacing, and motion tokens
-live in `frontend/src/styles/tokens.css`.
+live in `frontend/src/styles/tokens.css`; reusable motion variants are in
+`frontend/src/utils/motion.js`.
 
-The design system uses the voice thread as a divider and progress cue, stamp
+The voice thread marks progress and loading. The design system also uses stamp
 buttons with hard offset shadows, petal-shaped panels, and dot-grid texture.
-Motion uses short transform and opacity transitions and turns off when reduced
-motion is enabled.
+Headings use a short accent marker; the Home hero uses a native wavy underline.
+Spacing and typography follow the shared token scales, and Lucide supplies the
+interface icons while the custom logo mark and empty-state illustration remain
+project-specific.
+
+Radix UI Select provides themed, keyboard-accessible dropdowns for document
+language and voice settings. Framer Motion handles route and component
+transitions; the Reduce animations setting and the operating-system
+prefers-reduced-motion preference keep the interface static when requested.
+
+Frontend components are grouped by responsibility:
+
+```text
+frontend/src/components/
+  home/       Home-specific illustration
+  layout/     Site shell, navigation, footer, and global loading UI
+  reader/     Document display and reading controls
+  ui/         Shared icons, select, empty state, headers, and motion provider
+```

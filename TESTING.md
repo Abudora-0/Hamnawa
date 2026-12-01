@@ -4,8 +4,8 @@
 - Test at 200 percent zoom.
 - Check contrast in light, dark, and high contrast themes.
 - Complete an NVDA smoke test.
-- Test at 1366x768.
-- Test at 320 pixels wide.
+- Test responsive layouts at 320, 390, 768, 1024, and 1366 CSS pixels wide.
+- At 1366 pixels, use a 768-pixel viewport height.
 - Test in Chrome and Edge.
 - Automated coverage targets the utils and services. The hooks and pages are covered by this manual checklist.
 - Try the bad file test set: empty file, wrong extension, oversized file,
@@ -14,7 +14,10 @@
 
 ## Visual checks
 
-- Check light, dark, and high contrast themes at 320 pixels and 1366x768.
+- Check light, dark, and high contrast themes at 320, 390, 768, 1024, and
+  1366x768.
+- At every width, verify there is no horizontal overflow, clipped content,
+  overlapping controls, or inaccessible navigation.
 - Check the extra large font setting and 200 percent browser zoom for
   horizontal scroll, overlap, clipping, and sticky content coverage.
 - Tab through every control and confirm the focus ring is visible.
@@ -32,7 +35,7 @@
 - Check the footer landmarks, Explore and Support link groups, privacy card,
   Back to top button, and stacked mobile layout.
 
-## P4 visual QA
+## Motion and route checks
 
 - Check dynamic titles for Home, Upload, Reader, loading, paused, processing,
   errors, and the not found page.
