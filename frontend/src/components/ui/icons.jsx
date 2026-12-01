@@ -88,7 +88,7 @@ export function MenuIcon({ open }) {
 }
 
 export function PlayIcon() {
-  return <Icon icon={Play} className="play-icon" />;
+  return <Icon icon={Play} />;
 }
 
 export function PauseIcon() {

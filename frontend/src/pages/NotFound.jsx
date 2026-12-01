@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import EmptyState from "../components/EmptyState";
+import EmptyState from "../components/ui/EmptyState";
 import usePageTitle from "../hooks/usePageTitle";
-import { HelpIcon, HomeIcon, UploadIcon } from "../components/icons";
+import { HelpIcon, HomeIcon, UploadIcon } from "../components/ui/icons";
 
 function NotFound() {
   usePageTitle("Page not found");

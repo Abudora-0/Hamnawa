@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
-import Layout from "./components/Layout";
-import PageLoader from "./components/PageLoader";
+import Layout from "./components/layout/Layout";
+import PageLoader from "./components/layout/PageLoader";
 
 const Home = lazy(() => import("./pages/Home"));
 const Upload = lazy(() => import("./pages/Upload"));

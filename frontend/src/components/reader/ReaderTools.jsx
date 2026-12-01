@@ -4,8 +4,8 @@ import {
   CloseIcon,
   ReaderIcon,
   SearchIcon,
-} from "./icons";
-import { useMotionPreference } from "./MotionProvider";
+} from "../ui/icons";
+import { useMotionPreference } from "../ui/MotionProvider";
 
 function OutlineSection({ section, currentSectionId, onSelect }) {
   return (

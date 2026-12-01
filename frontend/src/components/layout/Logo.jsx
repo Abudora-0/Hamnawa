@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { WaveMark } from "./icons";
+import { WaveMark } from "../ui/icons";
 
 function Logo() {
   return (

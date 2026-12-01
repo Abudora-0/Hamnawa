@@ -1,4 +1,4 @@
-import { isUrdu } from "../utils/readingQueue";
+import { isUrdu } from "../../utils/readingQueue";
 
 function Section({ section, currentTargetId }) {
   const headingLevel = Math.min(section.level + 1, 6);

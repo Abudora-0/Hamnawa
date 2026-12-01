@@ -5,7 +5,7 @@ import {
   domAnimation,
   useReducedMotion,
 } from "framer-motion";
-import { useSettings } from "../context/SettingsContext";
+import { useSettings } from "../../context/SettingsContext";
 
 const MotionPreferenceContext = createContext(false);
 

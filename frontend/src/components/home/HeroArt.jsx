@@ -1,6 +1,6 @@
-import { PlayIcon } from "./icons";
+import { PlayIcon } from "../ui/icons";
 import { m } from "framer-motion";
-import { useMotionPreference } from "./MotionProvider";
+import { useMotionPreference } from "../ui/MotionProvider";
 
 function HeroArt() {
   const shouldReduceMotion = useMotionPreference();

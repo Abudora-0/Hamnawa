@@ -1,6 +1,6 @@
 import { getShortcutLabel, getShortcuts } from "../utils/shortcuts";
 import { useSettings } from "../context/SettingsContext";
-import PageHeader from "../components/PageHeader";
+import PageHeader from "../components/ui/PageHeader";
 import { useLocation } from "react-router-dom";
 import useHashScroll from "../hooks/useHashScroll";
 import { m } from "framer-motion";
@@ -10,8 +10,8 @@ import {
   SpeakIcon,
   VoiceIcon,
   WarningIcon,
-} from "../components/icons";
-import { useMotionPreference } from "../components/MotionProvider";
+} from "../components/ui/icons";
+import { useMotionPreference } from "../components/ui/MotionProvider";
 import { tapSpring } from "../utils/motion";
 
 const voiceCommands = [

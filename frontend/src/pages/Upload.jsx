@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { m } from "framer-motion";
-import PageHeader from "../components/PageHeader";
+import PageHeader from "../components/ui/PageHeader";
 import { useBusy } from "../context/BusyContext";
 import usePageTitle from "../hooks/usePageTitle";
 import { useAnnouncer } from "../context/AnnouncementContext";
@@ -13,9 +13,9 @@ import {
   CloudUploadIcon,
   CloseIcon,
   FileIcon,
-} from "../components/icons";
-import Select from "../components/Select";
-import { useMotionPreference } from "../components/MotionProvider";
+} from "../components/ui/icons";
+import Select from "../components/ui/Select";
+import { useMotionPreference } from "../components/ui/MotionProvider";
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 

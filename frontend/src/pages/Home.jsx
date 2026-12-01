@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { m } from "framer-motion";
-import HeroArt from "../components/HeroArt";
+import HeroArt from "../components/home/HeroArt";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { useDocument } from "../context/DocumentContext";
 import { sampleDocument } from "../services/mockData";
@@ -18,8 +18,8 @@ import {
   PrivacyIcon,
   SparklesIcon,
   VoiceIcon,
-} from "../components/icons";
-import { useMotionPreference } from "../components/MotionProvider";
+} from "../components/ui/icons";
+import { useMotionPreference } from "../components/ui/MotionProvider";
 import { fadeUp, staggerContainer, tapSpring } from "../utils/motion";
 
 function RevealSection({ children, className = "" }) {

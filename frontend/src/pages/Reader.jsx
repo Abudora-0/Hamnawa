@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import DocumentView from "../components/DocumentView";
-import ReaderControls from "../components/ReaderControls";
+import DocumentView from "../components/reader/DocumentView";
+import ReaderControls from "../components/reader/ReaderControls";
 import { useDocument } from "../context/DocumentContext";
 import { useSettings } from "../context/SettingsContext";
 import { useAnnouncer } from "../context/AnnouncementContext";
@@ -9,7 +9,7 @@ import { useReadingPlayer } from "../hooks/useReadingPlayer";
 import { useReaderActions } from "../hooks/useReaderActions";
 import { useReaderShortcuts } from "../hooks/useReaderShortcuts";
 import { useVoiceCommands } from "../hooks/useVoiceCommands";
-import ReaderTools from "../components/ReaderTools";
+import ReaderTools from "../components/reader/ReaderTools";
 import { getDocument } from "../services/api";
 import { speech } from "../services/speech";
 import {
@@ -21,9 +21,9 @@ import {
   saveProgress,
 } from "../utils/documentMemory";
 import { buildQueue } from "../utils/readingQueue";
-import EmptyState from "../components/EmptyState";
-import ReaderTitleBar from "../components/ReaderTitleBar";
-import Skeleton from "../components/Skeleton";
+import EmptyState from "../components/ui/EmptyState";
+import ReaderTitleBar from "../components/reader/ReaderTitleBar";
+import Skeleton from "../components/ui/Skeleton";
 import { useBusy } from "../context/BusyContext";
 import usePageTitle from "../hooks/usePageTitle";
 

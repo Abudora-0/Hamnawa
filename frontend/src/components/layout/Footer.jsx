@@ -1,9 +1,9 @@
 import { Link, useLocation } from "react-router-dom";
 import { m } from "framer-motion";
 import Logo from "./Logo";
-import { BackToTopIcon } from "./icons";
-import { useMotionPreference } from "./MotionProvider";
-import { fadeUp } from "../utils/motion";
+import { BackToTopIcon } from "../ui/icons";
+import { useMotionPreference } from "../ui/MotionProvider";
+import { fadeUp } from "../../utils/motion";
 
 function Footer() {
   const location = useLocation();

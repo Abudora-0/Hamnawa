@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { AnimatePresence, m } from "framer-motion";
-import { useAnnouncer } from "../context/AnnouncementContext";
-import { useSettings } from "../context/SettingsContext";
-import { useMotionPreference } from "./MotionProvider";
+import { useAnnouncer } from "../../context/AnnouncementContext";
+import { useSettings } from "../../context/SettingsContext";
+import { useMotionPreference } from "../ui/MotionProvider";
 import {
   HelpIcon,
   HomeIcon,
@@ -13,7 +13,7 @@ import {
   SpeakIcon,
   ThemeIcon,
   UploadIcon,
-} from "./icons";
+} from "../ui/icons";
 
 const links = [
   { to: "/", label: "Home", end: true, Icon: HomeIcon },
@@ -96,6 +96,7 @@ function Navbar() {
         ref={menuButtonRef}
         className="menu-button btn-ghost"
         type="button"
+        aria-label="Menu"
         aria-expanded={isMenuOpen}
         aria-controls="mobile-nav-links"
         onClick={() => setIsMenuOpen((open) => !open)}

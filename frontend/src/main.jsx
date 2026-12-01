@@ -7,7 +7,7 @@ import "@fontsource/atkinson-hyperlegible/700.css";
 import "@fontsource/noto-nastaliq-urdu";
 import App from "./App";
 import { SettingsProvider } from "./context/SettingsContext";
-import MotionProvider from "./components/MotionProvider";
+import MotionProvider from "./components/ui/MotionProvider";
 import { AnnouncementProvider } from "./context/AnnouncementContext";
 import { DocumentProvider } from "./context/DocumentContext";
 import { BusyProvider } from "./context/BusyContext";

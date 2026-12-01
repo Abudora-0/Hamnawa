@@ -6,7 +6,7 @@ import { useDocument } from "../context/DocumentContext";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { deleteDocument } from "../services/api";
 import { eraseAll, getRecent } from "../utils/documentMemory";
-import PageHeader from "../components/PageHeader";
+import PageHeader from "../components/ui/PageHeader";
 import { useLocation } from "react-router-dom";
 import useHashScroll from "../hooks/useHashScroll";
 import { m } from "framer-motion";
@@ -16,9 +16,9 @@ import {
   KeyboardIcon,
   PaletteIcon,
   SpeakIcon,
-} from "../components/icons";
-import Select from "../components/Select";
-import { useMotionPreference } from "../components/MotionProvider";
+} from "../components/ui/icons";
+import Select from "../components/ui/Select";
+import { useMotionPreference } from "../components/ui/MotionProvider";
 import { tapSpring } from "../utils/motion";
 
 const themes = [

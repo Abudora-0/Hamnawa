@@ -1,6 +1,6 @@
 import { m } from "framer-motion";
-import { formatExpiry } from "../utils/expiry";
-import { useMotionPreference } from "./MotionProvider";
+import { formatExpiry } from "../../utils/expiry";
+import { useMotionPreference } from "../ui/MotionProvider";
 
 function ReaderTitleBar({ document, progress, isPlaying }) {
   const shouldAnimate = !useMotionPreference() && !isPlaying;

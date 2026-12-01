@@ -5,11 +5,11 @@ import SkipLink from "./SkipLink";
 import Logo from "./Logo";
 import Footer from "./Footer";
 import TopProgress from "./TopProgress";
-import { useAnnouncer } from "../context/AnnouncementContext";
-import { useSettings } from "../context/SettingsContext";
-import { InfoIcon } from "./icons";
+import { useAnnouncer } from "../../context/AnnouncementContext";
+import { useSettings } from "../../context/SettingsContext";
+import { InfoIcon } from "../ui/icons";
 import { AnimatePresence, m } from "framer-motion";
-import { useMotionPreference } from "./MotionProvider";
+import { useMotionPreference } from "../ui/MotionProvider";
 
 const pageNames = {
   "/": "Home",

@@ -6,7 +6,7 @@ import {
   PlayIcon,
   PreviousIcon,
   PreviousSectionIcon,
-} from "./icons";
+} from "../ui/icons";
 
 function ControlIcon({ type }) {
   const icons = {

@@ -20,14 +20,29 @@
   --highlight-text: #2a0f2e;
   --header-offset: 5.5rem;
   --radius-petal: 1.5rem 0.4rem 1.5rem 0.4rem;
+  --space-page-gutter: 5%;
+  --space-header-gutter: 3%;
+  --space-0-5: 0.125rem;
   --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
   --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
   --space-3: 0.75rem;
+  --space-3-5: 0.875rem;
   --space-4: 1rem;
+  --space-4-5: 1.25rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
   --space-7: 3rem;
   --space-8: 4rem;
+  --text-setting-small: 0.875rem;
+  --text-setting-medium: 1rem;
+  --text-setting-large: 1.25rem;
+  --text-setting-xlarge: 1.5rem;
+  --text-preview-small: 14px;
+  --text-preview-medium: 16px;
+  --text-preview-large: 20px;
+  --text-preview-xlarge: 24px;
   --text--1: 0.875rem;
   --text-0: 1rem;
   --text-1: 1.2rem;
@@ -36,6 +51,10 @@
   --text-4: 2.074rem;
   --text-5: 2.488rem;
   --text-6: 2.986rem;
+  --text-7: 3.5rem;
+  --text-8: 4.5rem;
+  --text-9: 5rem;
+  --text-10: 7rem;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --duration-fast: 120ms;
   --duration-normal: 250ms;
@@ -75,8 +94,8 @@
   --border: #ffffff;
 }
 
-:root[data-font="small"] { font-size: 0.875rem; }
-:root[data-font="medium"] { font-size: 1rem; }
-:root[data-font="large"] { font-size: 1.25rem; }
-:root[data-font="xlarge"] { font-size: 1.5rem; }
+:root[data-font="small"] { font-size: var(--text-setting-small); }
+:root[data-font="medium"] { font-size: var(--text-setting-medium); }
+:root[data-font="large"] { font-size: var(--text-setting-large); }
+:root[data-font="xlarge"] { font-size: var(--text-setting-xlarge); }
 

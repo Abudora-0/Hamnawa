@@ -3,9 +3,9 @@ import { useSpeaker } from "../hooks/useSpeaker";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { getJSON, setJSON } from "../utils/storage";
 import { speech } from "../services/speech";
-import PageHeader from "../components/PageHeader";
-import EmptyState from "../components/EmptyState";
-import { CloseIcon, SpeakIcon, StopIcon } from "../components/icons";
+import PageHeader from "../components/ui/PageHeader";
+import EmptyState from "../components/ui/EmptyState";
+import { CloseIcon, SpeakIcon, StopIcon } from "../components/ui/icons";
 
 const QUICK_PHRASES_KEY = "hamnawa-quick-phrases";
 const SPEAK_HISTORY_KEY = "hamnawa-speak-history";
