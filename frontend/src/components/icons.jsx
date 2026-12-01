@@ -8,6 +8,7 @@ import {
   ChevronsRight,
   CircleCheck,
   CircleHelp,
+  ChevronDown,
   CloudUpload,
   Contrast,
   Clock,
@@ -176,6 +177,10 @@ export function StopIcon() {
 
 export function CheckIcon() {
   return <Icon icon={Check} />;
+}
+
+export function ChevronDownIcon() {
+  return <Icon icon={ChevronDown} />;
 }
 
 export function PaletteIcon() {

@@ -16,6 +16,7 @@ import {
   PaletteIcon,
   SpeakIcon,
 } from "../components/icons";
+import Select from "../components/Select";
 
 const themes = [
   { value: "light", label: "Light" },
@@ -205,18 +206,19 @@ function Settings() {
             {voiceEngine === "device" ? (
               <>
                 <label htmlFor="voice">Voice</label>
-                <select
+                <Select
                   id="voice"
                   value={voiceName}
-                  onChange={(event) => setVoiceName(event.target.value)}
-                >
-                  <option value="">Default voice</option>
-                  {voices.map((voice) => (
-                    <option key={`${voice.name}-${voice.lang}`} value={voice.name}>
-                      {voice.name} ({voice.lang})
-                    </option>
-                  ))}
-                </select>
+                  onValueChange={setVoiceName}
+                  options={[
+                    { value: "", label: "Default voice" },
+                    ...voices.map((voice) => ({
+                      value: voice.name,
+                      label: `${voice.name} (${voice.lang})`,
+                      lang: voice.lang,
+                    })),
+                  ]}
+                />
               </>
             ) : null}
             <label className="switch-row">
