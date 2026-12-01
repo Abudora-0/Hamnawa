@@ -1,9 +1,11 @@
+import { m } from "framer-motion";
 import {
   BookmarkIcon,
   CloseIcon,
   ReaderIcon,
   SearchIcon,
 } from "./icons";
+import { useMotionPreference } from "./MotionProvider";
 
 function OutlineSection({ section, currentSectionId, onSelect }) {
   return (
@@ -46,7 +48,9 @@ function ReaderTools({
   onAddBookmark,
   onGoToBookmark,
   onRemoveBookmark,
+  isPlaying,
 }) {
+  const shouldAnimate = !useMotionPreference() && !isPlaying;
   const locationLabel = document.file_type === "pptx" ? "slide" : "page";
 
   function handlePageSubmit(event) {
@@ -60,7 +64,12 @@ function ReaderTools({
   }
 
   return (
-    <div className="reader-tools">
+    <m.div
+      className="reader-tools"
+      initial={shouldAnimate ? { opacity: 0 } : false}
+      animate={{ opacity: 1 }}
+      transition={{ duration: shouldAnimate ? 0.25 : 0 }}
+    >
       <details open>
         <summary><ReaderIcon /> Outline</summary>
         <nav aria-label="Document outline">
@@ -128,7 +137,7 @@ function ReaderTools({
           <p>No bookmarks yet.</p>
         )}
       </details>
-    </div>
+    </m.div>
   );
 }
 

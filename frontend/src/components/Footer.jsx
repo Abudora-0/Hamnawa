@@ -1,15 +1,28 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { m } from "framer-motion";
 import Logo from "./Logo";
 import { BackToTopIcon } from "./icons";
+import { useMotionPreference } from "./MotionProvider";
+import { fadeUp } from "../utils/motion";
 
 function Footer() {
+  const location = useLocation();
+  const shouldAnimate =
+    !useMotionPreference() && !location.pathname.startsWith("/reader");
+
   function handleBackToTop() {
     window.scrollTo({ top: 0, behavior: "smooth" });
     document.getElementById("main")?.focus();
   }
 
   return (
-    <footer className="site-footer">
+    <m.footer
+      className="site-footer"
+      variants={fadeUp}
+      initial={shouldAnimate ? "hidden" : false}
+      whileInView={shouldAnimate ? "visible" : undefined}
+      viewport={{ once: true, margin: "-80px" }}
+    >
       <span className="thread thread-divider" aria-hidden="true" />
       <div className="footer-grid">
         <section className="footer-brand">
@@ -43,7 +56,7 @@ function Footer() {
           Back to top
         </button>
       </div>
-    </footer>
+    </m.footer>
   );
 }
 

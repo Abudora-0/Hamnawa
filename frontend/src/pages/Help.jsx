@@ -3,6 +3,7 @@ import { useSettings } from "../context/SettingsContext";
 import PageHeader from "../components/PageHeader";
 import { useLocation } from "react-router-dom";
 import useHashScroll from "../hooks/useHashScroll";
+import { m } from "framer-motion";
 import {
   InfoIcon,
   KeyboardIcon,
@@ -10,6 +11,8 @@ import {
   VoiceIcon,
   WarningIcon,
 } from "../components/icons";
+import { useMotionPreference } from "../components/MotionProvider";
+import { tapSpring } from "../utils/motion";
 
 const voiceCommands = [
   "play",
@@ -29,6 +32,7 @@ const voiceCommands = [
 function Help() {
   const location = useLocation();
   const { screenReaderMode } = useSettings();
+  const shouldReduceMotion = useMotionPreference();
   const activeShortcuts = getShortcuts(screenReaderMode);
   useHashScroll(location.hash);
 
@@ -105,18 +109,18 @@ function Help() {
           <section id="troubleshooting">
             <h2><WarningIcon /> Troubleshooting</h2>
             <span className="thread thread-under" aria-hidden="true" />
-            <details>
+            <m.details whileHover={shouldReduceMotion ? undefined : { y: -3 }} transition={tapSpring}>
               <summary>No sound</summary>
               <p>Check your device volume, selected voice, and speech speed settings.</p>
-            </details>
-            <details>
+            </m.details>
+            <m.details whileHover={shouldReduceMotion ? undefined : { y: -3 }} transition={tapSpring}>
               <summary>Urdu voice missing</summary>
               <p>Install or enable an Urdu voice in your operating system or browser.</p>
-            </details>
-            <details>
+            </m.details>
+            <m.details whileHover={shouldReduceMotion ? undefined : { y: -3 }} transition={tapSpring}>
               <summary>Voice commands unsupported</summary>
               <p>Voice commands need Chrome or Edge. Keyboard controls still work.</p>
-            </details>
+            </m.details>
           </section>
         </div>
       </div>

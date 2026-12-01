@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import { AnimatePresence, m } from "framer-motion";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { useSettings } from "../context/SettingsContext";
+import { useMotionPreference } from "./MotionProvider";
 import {
   HelpIcon,
   HomeIcon,
@@ -32,6 +34,9 @@ const themeLabels = {
 function Navbar() {
   const location = useLocation();
   const { theme, setTheme } = useSettings();
+  const shouldReduceMotion = useMotionPreference();
+  const shouldAnimateMenu =
+    !shouldReduceMotion && !location.pathname.startsWith("/reader");
   const { announce } = useAnnouncer();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
@@ -59,6 +64,32 @@ function Navbar() {
     announce(`Theme changed to ${themeLabels[nextTheme]}`);
   }
 
+  function renderLinks() {
+    return links.map((link) => {
+      const Icon = link.Icon;
+      return (
+        <li key={link.to}>
+          <NavLink
+            to={link.to}
+            end={link.end}
+            className={({ isActive }) => (isActive ? "active" : "")}
+            aria-current={
+              (link.end
+                ? location.pathname === link.to
+                : location.pathname.startsWith(link.to))
+                ? "page"
+                : undefined
+            }
+            onClick={() => setIsMenuOpen(false)}
+          >
+            <Icon />
+            <span>{link.label}</span>
+          </NavLink>
+        </li>
+      );
+    });
+  }
+
   return (
     <div className="nav-tools">
       <button
@@ -66,41 +97,32 @@ function Navbar() {
         className="menu-button btn-ghost"
         type="button"
         aria-expanded={isMenuOpen}
-        aria-controls="main-nav-links"
+        aria-controls="mobile-nav-links"
         onClick={() => setIsMenuOpen((open) => !open)}
       >
         <MenuIcon open={isMenuOpen} />
         <span>Menu</span>
       </button>
       <nav aria-label="Main navigation">
-        <ul
-          id="main-nav-links"
-          className={`nav-list${isMenuOpen ? " is-open" : ""}`}
-        >
-          {links.map((link) => {
-            const Icon = link.Icon;
-            return (
-              <li key={link.to}>
-                <NavLink
-                  to={link.to}
-                  end={link.end}
-                  className={({ isActive }) => (isActive ? "active" : "")}
-                  aria-current={
-                    (link.end
-                      ? location.pathname === link.to
-                      : location.pathname.startsWith(link.to))
-                      ? "page"
-                      : undefined
-                  }
-                  onClick={() => setIsMenuOpen(false)}
-                >
-                  <Icon />
-                  <span>{link.label}</span>
-                </NavLink>
-              </li>
-            );
-          })}
+        <ul id="main-nav-links" className="nav-list nav-list-desktop">
+          {renderLinks()}
         </ul>
+        <AnimatePresence initial={false}>
+          {isMenuOpen ? (
+            <m.ul
+              id="mobile-nav-links"
+              className="nav-list nav-list-mobile"
+              aria-hidden={!isMenuOpen}
+              inert={!isMenuOpen ? "" : undefined}
+              initial={shouldAnimateMenu ? { height: 0, opacity: 0 } : false}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={shouldAnimateMenu ? { height: 0, opacity: 0 } : undefined}
+              transition={{ duration: shouldAnimateMenu ? 0.2 : 0 }}
+            >
+              {renderLinks()}
+            </m.ul>
+          ) : null}
+        </AnimatePresence>
       </nav>
       <div className="nav-utilities">
         {!isUploadPage ? (

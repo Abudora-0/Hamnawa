@@ -9,6 +9,7 @@ import { eraseAll, getRecent } from "../utils/documentMemory";
 import PageHeader from "../components/PageHeader";
 import { useLocation } from "react-router-dom";
 import useHashScroll from "../hooks/useHashScroll";
+import { m } from "framer-motion";
 import {
   DatabaseIcon,
   EraseIcon,
@@ -17,6 +18,8 @@ import {
   SpeakIcon,
 } from "../components/icons";
 import Select from "../components/Select";
+import { useMotionPreference } from "../components/MotionProvider";
+import { tapSpring } from "../utils/motion";
 
 const themes = [
   { value: "light", label: "Light" },
@@ -33,6 +36,7 @@ const fontSizes = [
 
 function Settings() {
   const location = useLocation();
+  const shouldReduceMotion = useMotionPreference();
   const {
     theme,
     setTheme,
@@ -115,7 +119,12 @@ function Settings() {
           <legend><PaletteIcon /> Theme</legend>
           <div className="theme-tiles">
           {themes.map((option) => (
-            <label className="theme-tile" key={option.value}>
+            <m.label
+              className="theme-tile"
+              key={option.value}
+              whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+              transition={tapSpring}
+            >
               <input
                 type="radio"
                 name="theme"
@@ -127,7 +136,7 @@ function Settings() {
                 <span>Aa</span><i />
               </span>
               <strong>{option.label}</strong>
-            </label>
+            </m.label>
           ))}
           </div>
         </fieldset>

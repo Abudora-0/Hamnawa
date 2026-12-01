@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { m } from "framer-motion";
 import PageHeader from "../components/PageHeader";
 import { useBusy } from "../context/BusyContext";
 import usePageTitle from "../hooks/usePageTitle";
@@ -14,6 +15,7 @@ import {
   FileIcon,
 } from "../components/icons";
 import Select from "../components/Select";
+import { useMotionPreference } from "../components/MotionProvider";
 
 const MAX_FILE_SIZE = 20 * 1024 * 1024;
 
@@ -39,6 +41,7 @@ function validateFile(file) {
 }
 
 function Upload() {
+  const shouldReduceMotion = useMotionPreference();
   const [file, setFile] = useState(null);
   const [error, setError] = useState("");
   const [isUploading, setIsUploading] = useState(false);
@@ -204,6 +207,16 @@ function Upload() {
             key={stage.key}
             aria-current={index === currentStageIndex ? "step" : undefined}
           >
+            <m.span
+              className="upload-step-number"
+              aria-hidden="true"
+              animate={index === currentStageIndex && !shouldReduceMotion
+                ? { scale: [1, 1.12, 1] }
+                : { scale: 1 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.3 }}
+            >
+              {String(index + 1).padStart(2, "0")}
+            </m.span>
             {stage.label}
           </li>
         ))}
@@ -234,7 +247,12 @@ function Upload() {
             <p>or drop a file here</p>
           </div>
           {file ? (
-            <div className="file-ticket">
+            <m.div
+              className="file-ticket"
+              initial={shouldReduceMotion ? false : { opacity: 0, x: -12 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.25 }}
+            >
               <FileIcon />
               <strong>{file.name}</strong>
               <span className="tag">{file.name.split(".").pop()}</span>
@@ -243,7 +261,7 @@ function Upload() {
                 <CloseIcon />
                 Remove
               </button>
-            </div>
+            </m.div>
           ) : null}
           <div className="upload-actions">
             <label htmlFor="document-language">Document language</label>
@@ -267,7 +285,12 @@ function Upload() {
             </button>
           </div>
           {isUploading ? (
-            <div className="processing-panel panel">
+            <m.div
+              className="processing-panel panel"
+              initial={shouldReduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: shouldReduceMotion ? 0 : 0.2 }}
+            >
               <div className="processing-wave" aria-hidden="true"><i /><i /><i /><i /><i /></div>
               <strong>Reading your document.</strong>
               <p>Large files can take up to a minute.</p>
@@ -275,7 +298,7 @@ function Upload() {
               <button className="btn-ghost" type="button" onClick={cancelUpload}>
                 Cancel
               </button>
-            </div>
+            </m.div>
           ) : null}
           {error && <p className="error-message" role="alert">{error}</p>}
         </form>

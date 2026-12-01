@@ -228,7 +228,11 @@ function Reader() {
     : 0;
   return (
     <section className="reader-page">
-      <ReaderTitleBar document={currentDocument} progress={progress} />
+      <ReaderTitleBar
+        document={currentDocument}
+        progress={progress}
+        isPlaying={player.isPlaying}
+      />
       {voiceCommands.supported ? (
         <>
           <button
@@ -283,6 +287,7 @@ function Reader() {
               actions.goToTarget(bookmark.targetId, bookmark.index)
             }
             onRemoveBookmark={removeCurrentBookmark}
+            isPlaying={player.isPlaying}
           />
         ) : null}
       </div>
