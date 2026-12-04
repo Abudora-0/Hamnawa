@@ -8,6 +8,7 @@
 - At 1366 pixels, use a 768-pixel viewport height.
 - Test in Chrome and Edge.
 - Automated coverage targets the utils and services. The hooks and pages are covered by this manual checklist.
+- Backend tests in `backend/tests` cover extraction, structuring, every API endpoint, and the error cases below. Run them with `pytest --cov=app`.
 - Try the bad file test set: empty file, wrong extension, oversized file,
   unreadable file, password-protected PDF, and a document over 200 pages or
   slides.

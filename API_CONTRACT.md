@@ -29,6 +29,7 @@ Request: `multipart/form-data`
 | --- | --- | --- |
 | `file` | yes | PDF or PPTX |
 | `language` | no | `auto` (default), `en`, or `ur`. A hint for OCR on scanned files |
+| `notes` | no | `true` or `false` (default). Read PPTX speaker notes after each slide |
 
 Success: `201` with the document JSON below. Processing is synchronous in version 2. The target is under 20 seconds for a 100 page file.
 
@@ -82,6 +83,7 @@ Tip: cache the audio on disk by a hash of text, lang, and voice to save the free
   "file_type": "pdf",
   "page_count": 12,
   "status": "ready",
+  "fingerprint": "9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
   "created_at": "2026-11-14T12:00:00Z",
   "expires_at": "2026-11-15T12:00:00Z",
   "sections": [
@@ -104,6 +106,8 @@ Field notes:
 - `id` is always a string (UUID).
 - `title` comes from the file metadata if present, otherwise the file name without its extension.
 - `file_type` is `pdf` or `pptx`. `page_count` counts pages or slides.
+- `fingerprint` is the SHA-256 of the uploaded file. The frontend keys saved progress and bookmarks by it, so they survive a new upload of the same file.
+- Section and block ids are numbered in reading order starting at 1, so the same file always gets the same ids.
 - `created_at` and `expires_at` are ISO 8601 strings in UTC.
 - Section `id` and block `id` are integers and must be unique inside the document.
 - `level` is 1 to 6. `location` is the page or slide number where the section or block starts.
@@ -141,11 +145,13 @@ Structure rules the frontend relies on:
 
 | Name | Default | Notes |
 | --- | --- | --- |
-| `DATABASE_URL` | none | For example `mysql+pymysql://hamnawa:hamnawa_pass@localhost:3306/hamnawa` |
-| `UPLOAD_DIR` | `./storage` | Where uploaded files are kept |
+| `DATABASE_URL` | `sqlite:///backend/hamnawa.db` | For MySQL, for example `mysql+pymysql://hamnawa:hamnawa_pass@localhost:3306/hamnawa` |
+| `UPLOAD_DIR` | `backend/storage` | Where uploaded files are kept |
 | `ALLOWED_ORIGINS` | `http://localhost:5173` | Comma separated |
 | `RETENTION_HOURS` | `24` | |
 | `MAX_UPLOAD_MB` | `20` | |
+| `MAX_PAGES` | `200` | |
+| `PROCESSING_TIMEOUT_SECONDS` | `60` | Longer processing returns `500` |
 | `AZURE_SPEECH_KEY` | empty | Optional. Empty means `/speech/synthesize` returns 503 |
 | `AZURE_SPEECH_REGION` | empty | Optional |
 
