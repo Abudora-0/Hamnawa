@@ -209,21 +209,33 @@ export function CloseIcon() {
 
 export { Icon };
 
+const PETAL_PATH =
+  "M16 2H38a4 4 0 0 1 4 4V28A14 14 0 0 1 28 42H6a4 4 0 0 1-4-4V16A14 14 0 0 1 16 2Z";
+
 export function WaveMark() {
   return (
     <svg
       aria-hidden="true"
       className="logo-mark"
-      viewBox="0 0 40 40"
+      viewBox="0 0 46 46"
       focusable="false"
     >
-      <rect x="2" y="2" width="36" height="36" rx="9" fill="var(--accent)" />
+      {/* Two waves moving together: "ham" (together) and "nawa" (voice). */}
+      <path d={PETAL_PATH} transform="translate(3 3)" fill="var(--accent-2)" />
+      <path d={PETAL_PATH} fill="var(--accent)" />
       <path
-        d="M7 21c4-8 7 8 11 0s7-8 11 0 5 5 6 1"
+        d="M9 20c3-7 6-7 9 0s6 7 9 0 6-7 8 0"
         fill="none"
         stroke="var(--on-accent)"
         strokeLinecap="round"
-        strokeWidth="3"
+        strokeWidth="3.4"
+      />
+      <path
+        d="M9 28c3-5 6-5 9 0s6 5 9 0 6-5 8 0"
+        fill="none"
+        stroke="var(--logo-second-wave)"
+        strokeLinecap="round"
+        strokeWidth="2.6"
       />
     </svg>
   );

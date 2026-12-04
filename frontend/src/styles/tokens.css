@@ -18,6 +18,7 @@
   --focus: #0b6b5e;
   --highlight-bg: #f6c4da;
   --highlight-text: #2a0f2e;
+  --logo-second-wave: #f6c4da;
   --header-offset: 5.5rem;
   --radius-petal: 1.5rem 0.4rem 1.5rem 0.4rem;
   --space-page-gutter: 5%;
@@ -73,6 +74,7 @@
   --link: #ff9ec4;
   --highlight-bg: #ff8fb8;
   --highlight-text: #1a0716;
+  --logo-second-wave: #5b1036;
   --focus: #7ef0d6;
   --border: #a58aa3;
 }
@@ -90,6 +92,7 @@
   --link: #ffb0da;
   --highlight-bg: #ff9ad0;
   --highlight-text: #000000;
+  --logo-second-wave: #000000;
   --focus: #ffe600;
   --border: #ffffff;
 }

@@ -5,7 +5,7 @@ function Logo() {
   return (
     <Link className="brand" to="/" aria-label="Hamnawa home">
       <WaveMark />
-      <span>Hamnawa</span>
+      <span className="brand-name">hamnawa</span>
       <span className="brand-urdu" lang="ur">ہم نوا</span>
     </Link>
   );
