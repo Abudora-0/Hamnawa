@@ -12,6 +12,7 @@ CREATE TABLE IF NOT EXISTS documents (
   id                CHAR(36)     NOT NULL PRIMARY KEY,
   title             VARCHAR(255) NOT NULL,
   original_filename VARCHAR(255) NOT NULL,
+  fingerprint       CHAR(64)     NOT NULL DEFAULT '',
   file_type         ENUM('pdf', 'pptx') NOT NULL,
   page_count        INT          NOT NULL DEFAULT 0,
   storage_path      VARCHAR(500) NOT NULL,
