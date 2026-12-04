@@ -22,7 +22,11 @@ function ReaderTitleBar({ document, progress, isPlaying }) {
       <div className="reader-title-meta">
         <span className="tag">{document.file_type}</span>
         <span>{count}</span>
-        <span>{formatExpiry(document.expires_at)}</span>
+        <span>
+          {document.expires_at
+            ? formatExpiry(document.expires_at)
+            : "Sample, not stored on the server"}
+        </span>
       </div>
       <div className="reading-progress" aria-hidden="true">
         <span style={{ width: `${progress}%` }} />

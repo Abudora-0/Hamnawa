@@ -42,7 +42,16 @@ async function request(url, options) {
   return response.json();
 }
 
-export async function uploadDocument(file, language = "auto", signal) {
+function isSample(id) {
+  return String(id) === sampleDocument.id;
+}
+
+export async function uploadDocument(
+  file,
+  language = "auto",
+  signal,
+  { notes = false } = {},
+) {
   if (USE_MOCK) {
     await new Promise((resolve, reject) => {
       const timer = setTimeout(resolve, 1500);
@@ -64,6 +73,7 @@ export async function uploadDocument(file, language = "auto", signal) {
   const formData = new FormData();
   formData.append("file", file);
   formData.append("language", language);
+  formData.append("notes", String(notes));
   return request(`${BASE_URL}/documents`, {
     method: "POST",
     body: formData,
@@ -72,7 +82,8 @@ export async function uploadDocument(file, language = "auto", signal) {
 }
 
 export async function getDocument(id) {
-  if (USE_MOCK) {
+  // The sample is bundled with the app, so it opens without the server.
+  if (USE_MOCK || isSample(id)) {
     return copyDocument(sampleDocument);
   }
 
@@ -80,7 +91,7 @@ export async function getDocument(id) {
 }
 
 export async function deleteDocument(id) {
-  if (USE_MOCK) {
+  if (USE_MOCK || isSample(id)) {
     return undefined;
   }
 

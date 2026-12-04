@@ -12,6 +12,8 @@ export const shortcuts = [
   },
   { key: "r", code: "KeyR", srCode: "KeyR", action: "repeat", label: "Repeat sentence" },
   { key: "m", code: "KeyM", srCode: "KeyM", action: "addBookmark", label: "Add bookmark" },
+  { key: "l", code: "KeyL", srCode: "KeyL", action: "listBookmarks", label: "List bookmarks" },
+  { key: "o", code: "KeyO", srCode: "KeyO", action: "openOutline", label: "Open the outline" },
   { key: "v", code: "KeyV", srCode: "KeyV", action: "toggleVoiceCommands", label: "Toggle voice commands" },
   {
     key: "i",

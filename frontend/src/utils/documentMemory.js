@@ -9,12 +9,28 @@ export function getRecent() {
   return Array.isArray(recent) ? recent : [];
 }
 
+// Progress and bookmarks follow the file content, so they survive a new upload.
+export function getMemoryKey(document) {
+  return document.fingerprint || String(document.id);
+}
+
 export function addRecent(document) {
   const nextRecent = [
     document,
-    ...getRecent().filter((item) => item.id !== document.id),
+    ...getRecent().filter(
+      (item) =>
+        item.id !== document.id &&
+        !(document.fingerprint && item.fingerprint === document.fingerprint),
+    ),
   ].slice(0, 10);
   setJSON(RECENT_KEY, nextRecent);
+}
+
+export function removeRecent(docId) {
+  setJSON(
+    RECENT_KEY,
+    getRecent().filter((item) => item.id !== docId),
+  );
 }
 
 export function saveProgress(docId, progress) {

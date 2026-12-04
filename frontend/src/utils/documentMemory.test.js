@@ -5,8 +5,10 @@ import {
   eraseAll,
   getBookmarks,
   getProgress,
+  getMemoryKey,
   getRecent,
   removeBookmark,
+  removeRecent,
   saveProgress,
 } from "./documentMemory";
 
@@ -33,6 +35,20 @@ describe("document memory", () => {
     }
     expect(getRecent()).toHaveLength(10);
     expect(getRecent()[0].id).toBe("10");
+  });
+
+  it("replaces a re-uploaded file and removes recent entries", () => {
+    addRecent({ id: "old", fingerprint: "abc" });
+    addRecent({ id: "other" });
+    addRecent({ id: "new", fingerprint: "abc" });
+    expect(getRecent().map((item) => item.id)).toEqual(["new", "other"]);
+    removeRecent("other");
+    expect(getRecent().map((item) => item.id)).toEqual(["new"]);
+  });
+
+  it("keys saved data by fingerprint when there is one", () => {
+    expect(getMemoryKey({ id: 4, fingerprint: "abc" })).toBe("abc");
+    expect(getMemoryKey({ id: 4 })).toBe("4");
   });
 
   it("adds and removes bookmarks and saves progress", () => {

@@ -5,9 +5,10 @@ import HeroArt from "../components/home/HeroArt";
 import { useAnnouncer } from "../context/AnnouncementContext";
 import { useDocument } from "../context/DocumentContext";
 import { sampleDocument } from "../services/mockData";
-import { getRecent } from "../utils/documentMemory";
+import { getRecent, removeRecent } from "../utils/documentMemory";
 import { relativeTime } from "../utils/relativeTime";
 import {
+  CloseIcon,
   FileUploadIcon,
   FileIcon,
   HeadphonesIcon,
@@ -47,6 +48,12 @@ function Home() {
   useEffect(() => {
     setRecentDocuments(getRecent());
   }, []);
+
+  function forgetRecent(document) {
+    removeRecent(document.id);
+    setRecentDocuments(getRecent());
+    announce(`${document.title} removed from recent documents`);
+  }
 
   function loadSample() {
     setDocument(sampleDocument);
@@ -176,7 +183,12 @@ function Home() {
                   <span className="tag">{document.file_type}</span>
                   <small>{relativeTime(document.opened_at)}</small>
                 </span>
-                <Link className="link link-arrow" to={`/reader/${document.id}`}>Resume</Link>
+                <span className="recent-actions">
+                  <Link className="link link-arrow" to={`/reader/${document.id}`} aria-label={`Resume ${document.title}`}>Resume</Link>
+                  <button className="btn-ghost recent-remove" type="button" onClick={() => forgetRecent(document)} aria-label={`Remove ${document.title} from recent documents`}>
+                    <CloseIcon />
+                  </button>
+                </span>
               </m.li>
             ))}
           </m.ul>

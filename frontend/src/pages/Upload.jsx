@@ -46,6 +46,7 @@ function Upload() {
   const [error, setError] = useState("");
   const [isUploading, setIsUploading] = useState(false);
   const [language, setLanguage] = useState("auto");
+  const [includeNotes, setIncludeNotes] = useState(false);
   const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [uploadStage, setUploadStage] = useState("choose");
   const controllerRef = useRef(null);
@@ -130,6 +131,7 @@ function Upload() {
         file,
         language,
         controller.signal,
+        { notes: includeNotes },
       );
       setDocument(uploadedDocument);
       setUploadStage("listen");
@@ -263,6 +265,14 @@ function Upload() {
               </button>
             </m.div>
           ) : null}
+          <label className="switch-row">
+            <input
+              type="checkbox"
+              checked={includeNotes}
+              onChange={(event) => setIncludeNotes(event.target.checked)}
+            />
+            Read speaker notes after each slide (PowerPoint only)
+          </label>
           <div className="upload-actions">
             <label htmlFor="document-language">Document language</label>
             <Select

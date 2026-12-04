@@ -16,11 +16,13 @@ import {
   addBookmark as saveBookmark,
   addRecent,
   getBookmarks,
+  getMemoryKey,
   getProgress,
   removeBookmark as deleteBookmark,
   saveProgress,
 } from "../utils/documentMemory";
 import { buildQueue } from "../utils/readingQueue";
+import { describeDocument } from "../utils/documentSummary";
 import EmptyState from "../components/ui/EmptyState";
 import ReaderTitleBar from "../components/reader/ReaderTitleBar";
 import Skeleton from "../components/ui/Skeleton";
@@ -42,6 +44,7 @@ function Reader() {
 
   const currentDocument =
     id && String(contextDocument?.id) !== id ? null : contextDocument;
+  const memoryKey = currentDocument ? getMemoryKey(currentDocument) : "";
 
   useEffect(() => {
     if (!id) {
@@ -95,36 +98,43 @@ function Reader() {
       id: currentDocument.id,
       title: currentDocument.title,
       file_type: currentDocument.file_type,
+      fingerprint: currentDocument.fingerprint,
       opened_at: new Date().toISOString(),
     });
-    setBookmarks(getBookmarks(currentDocument.id));
+    setBookmarks(getBookmarks(memoryKey));
 
-    const progress = getProgress(currentDocument.id);
+    const summary = describeDocument(currentDocument);
+    const progress = getProgress(memoryKey);
+    let resumed = false;
     if (progress) {
       const savedTargetIndex = progress.targetId
         ? items.findIndex((item) => item.targetId === progress.targetId)
         : -1;
       const savedIndex =
         savedTargetIndex === -1 ? Number(progress.index) : savedTargetIndex;
-      if (savedIndex >= 0 && savedIndex < items.length) {
+      if (savedIndex > 0 && savedIndex < items.length) {
         player.goTo(savedIndex);
-        announce(`Resumed at section ${items[savedIndex].sectionTitle}`);
+        resumed = true;
+        announce(`${summary} Resumed at section ${items[savedIndex].sectionTitle}.`);
       }
     }
-  }, [announce, currentDocument, items, player]);
+    if (!resumed) {
+      announce(`${summary} Press P or choose Play to start reading.`);
+    }
+  }, [announce, currentDocument, items, memoryKey, player]);
 
   useEffect(() => {
     if (!currentDocument || !items[player.index]) {
       return undefined;
     }
     const timer = setTimeout(() => {
-      saveProgress(currentDocument.id, {
+      saveProgress(memoryKey, {
         index: player.index,
         targetId: items[player.index].targetId,
       });
     }, 500);
     return () => clearTimeout(timer);
-  }, [currentDocument, items, player.index]);
+  }, [currentDocument, items, memoryKey, player.index]);
 
   function addCurrentBookmark() {
     const item = items[player.index];
@@ -138,7 +148,7 @@ function Reader() {
       targetId: item.targetId,
       index: player.index,
     };
-    saveBookmark(currentDocument.id, bookmark);
+    saveBookmark(memoryKey, bookmark);
     setBookmarks((currentBookmarks) => [bookmark, ...currentBookmarks]);
     announce("Bookmark added");
   }
@@ -147,7 +157,7 @@ function Reader() {
     if (!currentDocument) {
       return;
     }
-    deleteBookmark(currentDocument.id, bookmarkId);
+    deleteBookmark(memoryKey, bookmarkId);
     setBookmarks((currentBookmarks) =>
       currentBookmarks.filter((bookmark) => bookmark.id !== bookmarkId),
     );
@@ -159,9 +169,35 @@ function Reader() {
     setRetryCount((count) => count + 1);
   }
 
+  function listBookmarks() {
+    if (!bookmarks.length) {
+      announce("No bookmarks yet. Press M to add one.");
+      return;
+    }
+    const labels = bookmarks.map((bookmark) => bookmark.label).join("; ");
+    announce(
+      `${bookmarks.length} bookmark${bookmarks.length === 1 ? "" : "s"}: ${labels}`,
+    );
+  }
+
+  function openOutline() {
+    const outline = document.querySelector(".document-outline");
+    if (!outline) {
+      return;
+    }
+    outline.closest("details").open = true;
+    const entry =
+      outline.querySelector("[aria-current='true']") ||
+      outline.querySelector("button");
+    entry?.focus();
+    announce("Outline. Use Tab to move between sections and Enter to jump.");
+  }
+
   const voiceActions = {
     ...readerActions,
     addBookmark: addCurrentBookmark,
+    listBookmarks,
+    openOutline,
   };
   const voiceCommands = useVoiceCommands(voiceActions, player.isPlaying);
   const actions = {
@@ -242,8 +278,8 @@ function Reader() {
             onClick={actions.toggleVoiceCommands}
           >
             Voice commands
-            <span aria-hidden="true">
-              : {voiceCommands.listening ? "on" : "off"}
+            <span className="tag" aria-hidden="true">
+              {voiceCommands.listening ? "On" : "Off"}
             </span>
           </button>
           <p>

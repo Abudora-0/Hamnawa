@@ -4,7 +4,7 @@ import { failureBeep, successBeep } from "../utils/beep";
 import { parseCommand } from "../utils/commandParser";
 
 const HELP_MESSAGE =
-  "You can say play, pause, next, previous, next section, faster, slower, repeat, bookmark, go to page, search for, and help.";
+  "You can say play, pause, next, previous, next section, previous section, repeat, faster, slower, go to page and a number, search for and a word, where am I, outline, bookmark, list bookmarks, microphone off, and help.";
 
 function getRecognitionConstructor() {
   if (typeof window === "undefined") {
@@ -74,8 +74,15 @@ export function useVoiceCommands(actions, isPlaying) {
         const commandAction = actionsRef.current[command.action];
         if (command.action === "help") {
           announce(HELP_MESSAGE);
-        }
-        if (command.action !== "help" && commandAction) {
+        } else if (command.action === "voiceOff") {
+          const wasPlaying = wasPlayingRef.current;
+          stop();
+          announce("Voice commands off");
+          if (wasPlaying) {
+            actionsRef.current.play();
+          }
+          return;
+        } else if (commandAction) {
           commandAction(command.value);
         }
       }

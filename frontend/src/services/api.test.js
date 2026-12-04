@@ -30,6 +30,29 @@ describe("api real mode", () => {
     expect(options.method).toBe("POST");
     expect(options.body.get("file")).toBe(file);
     expect(options.body.get("language")).toBe("ur");
+    expect(options.body.get("notes")).toBe("false");
+  });
+
+  it("sends the speaker notes choice", async () => {
+    const api = await loadApi(false);
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(new Response("{}", { status: 201 })),
+    );
+    const file = new File(["content"], "deck.pptx");
+    await api.uploadDocument(file, "auto", undefined, { notes: true });
+    expect(fetch.mock.calls[0][1].body.get("notes")).toBe("true");
+  });
+
+  it("opens the bundled sample without calling the server", async () => {
+    const api = await loadApi(false);
+    vi.stubGlobal("fetch", vi.fn());
+    await expect(api.getDocument("doc-1")).resolves.toHaveProperty(
+      "title",
+      "Introduction to Software Engineering",
+    );
+    await expect(api.deleteDocument("doc-1")).resolves.toBeUndefined();
+    expect(fetch).not.toHaveBeenCalled();
   });
 
   it("gets and deletes a document", async () => {
@@ -43,8 +66,8 @@ describe("api real mode", () => {
         .mockResolvedValueOnce(new Response(null, { status: 204 })),
     );
 
-    await expect(api.getDocument("doc-1")).resolves.toEqual({ id: "doc-1" });
-    await expect(api.deleteDocument("doc-1")).resolves.toBeUndefined();
+    await expect(api.getDocument("doc-9")).resolves.toEqual({ id: "doc-1" });
+    await expect(api.deleteDocument("doc-9")).resolves.toBeUndefined();
     expect(fetch.mock.calls[1][1].method).toBe("DELETE");
   });
 
