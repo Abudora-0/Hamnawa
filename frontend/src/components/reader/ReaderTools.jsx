@@ -96,12 +96,14 @@ function ReaderTools({
           <label htmlFor="search-input">Search</label>
           <input id="search-input" name="search" type="search" />
           <button type="submit"><SearchIcon /> Find</button>
-          <button type="button" onClick={previousMatch}>
-            Previous match
-          </button>
-          <button type="button" onClick={nextMatch}>
-            Next match
-          </button>
+          <div className="match-buttons">
+            <button type="button" onClick={previousMatch}>
+              Previous match
+            </button>
+            <button type="button" onClick={nextMatch}>
+              Next match
+            </button>
+          </div>
           <p>{matchCount ? `Match ${currentMatch} of ${matchCount}` : ""}</p>
         </form>
       </details>
@@ -112,7 +114,7 @@ function ReaderTools({
           Add bookmark
         </button>
         {bookmarks.length ? (
-          <ul>
+          <ul className="bookmark-list">
             {bookmarks.map((bookmark) => (
               <li key={bookmark.id}>
                 <button
@@ -128,7 +130,6 @@ function ReaderTools({
                   aria-label={`Remove ${bookmark.label}`}
                 >
                   <CloseIcon />
-                  Remove {bookmark.label}
                 </button>
               </li>
             ))}

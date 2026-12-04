@@ -96,7 +96,10 @@ main:focus { outline: none; }
 .upload-step.is-complete { border-color: var(--accent-2); color: var(--accent-2); }
 .upload-tips { display: grid; gap: var(--space-2); }
 .upload-tips h2 { margin-top: 0; }
-.upload-tips ul { margin: 0; padding-left: var(--space-4-5); }
+.upload-tips ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.upload-tips li { display: flex; align-items: flex-start; gap: var(--space-2); }
+.upload-tips li .icon { margin-top: 0.2em; color: var(--accent-2); }
+#sample { margin-top: var(--space-5); }
 .drop-zone::before { position: absolute; inset: 0.4rem; border: 2px dashed var(--accent); border-radius: var(--radius-petal); content: ""; opacity: 0; pointer-events: none; }
 .drop-zone.is-dragging::before { animation: drop-zone-pulse 700ms ease-in-out infinite alternate; }
 @keyframes drop-zone-pulse { from { opacity: 0.3; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
@@ -106,6 +109,7 @@ main:focus { outline: none; }
 .recent-list li,
 .file-ticket { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-4); border: 2px solid var(--border); border-radius: var(--radius-petal); background: var(--surface); }
 .recent-list li > span { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.recent-remove { min-width: 2.75rem; min-height: 2.75rem; padding: 0; }
 .upload-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(14rem, 0.7fr); align-items: start; gap: var(--space-5); }
 .upload-form { display: grid; gap: var(--space-4); }
 .drop-zone { position: relative; overflow: hidden; padding: var(--space-6); border: 2px dashed var(--border); border-radius: var(--radius-petal); text-align: center; }
@@ -210,10 +214,21 @@ main:focus { outline: none; }
 .reader-tools details { margin: var(--space-4) 0; padding: var(--space-2) var(--space-3); border: 2px solid var(--border); }
 .reader-tools { padding-bottom: var(--space-7); }
 .reader-tools summary { cursor: pointer; font-weight: bold; }
-.document-outline { padding-left: var(--space-4-5); }
-.document-outline ul { padding-left: var(--space-4-5); }
-.document-outline button { margin: var(--space-1) 0; }
-.reader-tools form { margin: var(--space-4) 0; }
+.document-outline,
+.document-outline ul { margin: 0; padding: 0; list-style: none; }
+.document-outline ul { margin-left: var(--space-3); padding-left: var(--space-2); border-left: 2px solid var(--border); }
+.document-outline button { display: block; width: 100%; min-height: 2.5rem; margin: var(--space-0-5) 0; padding: var(--space-1-5) var(--space-2-5); border: 0; border-radius: 0.6rem; background: transparent; color: var(--text); font: inherit; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
+.document-outline button:hover { background: var(--highlight-bg); color: var(--highlight-text); }
+.document-outline button[aria-current="true"] { background: var(--accent); color: var(--on-accent); font-weight: bold; }
+.reader-tools form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); margin: var(--space-4) 0; }
+.reader-tools form label,
+.reader-tools form p { grid-column: 1 / -1; margin: 0; }
+.reader-tools form p:empty { display: none; }
+.reader-tools .match-buttons { display: flex; grid-column: 1 / -1; flex-wrap: wrap; gap: var(--space-2); }
+.reader-tools .match-buttons button { flex: 1; }
+.bookmark-list { display: grid; gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+.bookmark-list li { display: flex; align-items: stretch; gap: var(--space-1); }
+.bookmark-list li > button:first-child { flex: 1; justify-content: flex-start; text-align: left; }
 .reader-controls [role="group"] { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .speak-actions,
 .add-phrase,
@@ -342,6 +357,20 @@ main:focus { outline: none; }
   }
 }
 
+@media (min-width: 64rem) and (min-height: 36rem) {
+  .reader-controls {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    grid-template-areas:
+      "wave wave wave"
+      "now transport speed"
+      "position transport speed"
+      "more more more";
+  }
+  .now-reading,
+  .position-text { justify-content: start; text-align: left; }
+  .reader-controls .speed-controls { flex-wrap: nowrap; justify-content: end; }
+}
+
 @media (min-width: 64rem) {
   .reader-layout { grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.35fr); }
   .reader-tools { position: sticky; top: calc(var(--header-offset) + var(--space-3)); max-height: calc(100vh - var(--header-offset) - 2 * var(--space-3)); overflow-y: auto; }
@@ -359,6 +388,8 @@ main:focus { outline: none; }
 :root[data-theme="contrast"] .reader-tools details { border-width: 3px; }
 
 @media (max-width: 48rem) {
+  .reader-title-bar { grid-template-columns: minmax(0, 1fr); }
+  .reader-title-meta { justify-content: start; }
   .feature-bento { grid-template-columns: minmax(0, 1fr); }
   .feature-tile-large,
   .feature-tile-wide { grid-column: auto; grid-row: auto; min-height: 12rem; }
@@ -367,6 +398,9 @@ main:focus { outline: none; }
 }
 
 @media (max-width: 40rem) {
+  .reader-controls .transport-cluster { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); justify-items: center; gap: var(--space-1); }
+  .transport-cluster .control-button { width: 100%; padding: var(--space-1) 0; font-size: var(--text--1); line-height: 1.2; }
+  .transport-cluster .play-button { width: 3.5rem; height: 3.5rem; }
   main { padding: var(--space-5) var(--space-header-gutter); }
   .home-hero,
   .upload-layout { grid-template-columns: minmax(0, 1fr); }
@@ -385,11 +419,10 @@ main:focus { outline: none; }
   .reader-preview { min-width: 0; }
   .upload-steps { grid-template-columns: 1fr; gap: var(--space-1); }
   .upload-step { align-items: flex-start; flex-direction: column; }
-  .reader-tools form { align-items: stretch; flex-direction: column; }
   .speak-form,
   .settings-group { padding: var(--space-4); }
-  .reader-tools input,
-  .reader-tools button { width: 100%; margin-right: 0; }
+  .reader-tools form input,
+  .reader-tools form button { width: 100%; margin-right: 0; }
   .add-phrase { flex-wrap: wrap; }
   .add-phrase label { width: 100%; }
   .add-phrase input { min-width: 0; }
